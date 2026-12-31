@@ -1,0 +1,30 @@
+# 선정한 종목에 투자금을 나누는 방식. 팩터 점수의 혼합 비율은 signals에서 관리한다.
+weightings:
+- id: equal
+  factory: weighting
+  path: src/quantdb/portfolio/weighting/equal.py
+  symbol: equal_weight
+  aliases: [Equal Weight, 1/N, 동일비중, 동일가중]
+  requires: []
+  status: existing
+- id: inverse_volatility
+  factory: weighting
+  path: src/quantdb/portfolio/weighting/inverse_volatility.py
+  symbol: inverse_volatility
+  aliases: [Inverse Volatility, 역변동성]
+  requires: [close]
+  status: existing
+- id: market_cap
+  factory: weighting
+  path: src/quantdb/portfolio/weighting/market_cap.py
+  symbol: market_cap_weight
+  aliases: [Value Weight, Market Cap Weight, 시총가중]
+  requires: [market_cap]
+  status: existing
+- id: fill_shortfall
+  path: src/quantdb/portfolio/weighting/fallback.py
+  symbol: fill_shortfall
+  aliases: [대체 자산, 빈자리 채우기]
+  requires: []
+  notes: 목표 종목 수보다 적게 선정되면 남은 비율을 대체 자산에 배분
+  status: existing

@@ -1,0 +1,13 @@
+# 전략 설정에 적지 않은 항목에 쓰는 백테스트 기본값. 사용한 항목은 결과에 표시한다.
+cost:
+  bps: 25.0
+  basis: round_trip        # 매수·매도 각각 12.5bp
+rebalance:
+  day: 1                   # 매월 이 날짜 이상 첫 거래일. 1이면 월초 첫 거래일
+  signal: previous_close   # 체결 직전 거래일 종가. day가 1이면 전월 마지막 거래일
+  execution: open
+weighting:
+  name: equal
+evaluation:
+  initial_nav: 100.0
+  annualization: 252

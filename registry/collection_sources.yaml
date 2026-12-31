@@ -1,0 +1,88 @@
+# 확인일은 자료원 설명을 대조한 날짜다. 과거 전체 구간의 수집 성공을 의미하지 않는다.
+checked_on: '2026-12-30'
+sources:
+  - names: [SBN, INDOBeXG-TR, INDOBeX Government Total Return Index]
+    terms: [INDOBeX, INDOBeXG-TR, 인도네시아 국채]
+    kis_symbols: []
+    candidates:
+      - provider: PHEI
+        kind: publisher
+        series: INDOBeXG-TR
+        url: 'https://www.phei.co.id/Portals/0/Berita%20Pasar/Tinjauan%20ndonesia%202023.pdf?ver=bj7LEnz4hDjSu8cGqy1oAw%3D%3D#page=3'
+        check: 국채 총수익지수 표기와 월말 이력 접근 권한을 확인한다. 일반 국채 수익률이나 종합 채권지수와 구분한다.
+      - provider: PHEI NewBIPS
+        kind: distribution
+        series: INDOBeX
+        url: https://ibmd.phei.co.id/chapters/bond-market-indicator.html
+        check: Government와 Total Return을 동시에 지정할 수 있는지 확인한다.
+      - provider: OJK
+        kind: distribution
+        series: INDOBeX Total Return / Government
+        url: https://ojk.go.id/id/kanal/pasar-modal/data-dan-statistik/statistik-pasar-modal/default.aspx
+        check: 주간 통계의 월별 행을 사용한다. 연말 미완료 주간, 소수점 자릿수와 공표 시각을 확인한다.
+  - names: [LQ45, IDX LQ45]
+    terms: [LQ45, LQ 45]
+    kis_symbols: ['ID#JK']
+    candidates:
+      - provider: IDX
+        kind: publisher
+        series: Daily IDX Indices / LQ45 / Close
+        url: 'https://www2.idx.co.id/en/market-data/statistical-reports/digital-statistic/monthly/stock-price-index/daily-idx-indices?filter=eyJ5ZWFyIjoiMjAyNSIsIm1vbnRoIjoiMSIsInF1YXJ0ZXIiOjAsInR5cGUiOiJtb250aGx5In0%3D'
+        check: 월별 마지막 거래일의 지수 종가와 과거 구간을 대조한다. ETF와 Jakarta Composite는 별도 자산이다.
+      - provider: OJK
+        kind: distribution
+        series: Perkembangan Indeks / LQ45
+        url: https://ojk.go.id/id/kanal/pasar-modal/data-dan-statistik/statistik-pasar-modal/default.aspx
+        check: 월 라벨과 실제 거래일을 구분하고 IDX의 마지막 일별 종가로 대조한다.
+  - names: [Gold, GC=F, XAU/USD]
+    terms: [금선물, GC=F, XAU/USD, 금현물]
+    kis_symbols: [M0101, NYGOLD, XAUUSDCOMP]
+    candidates:
+      - provider: Yahoo Finance
+        kind: vendor
+        series: GC=F
+        url: https://hk.finance.yahoo.com/quote/GC%3DF/history/
+        check: 선물 월물 연결 기준과 종가를 확인한다. XAU/USD 현물과 구분하고 USD를 IDR로 바꾸는 환율 경로를 검토한다.
+      - provider: CME Group
+        kind: alternative
+        series: COMEX Gold futures (GC)
+        url: https://www.cmegroup.com/education/lessons/product-gold
+        check: 월물 및 롤 규칙을 정해야 하며 종가와 정산가가 같은지 확인한다.
+  - names: [CNY/IDR, CNYIDR]
+    terms: [CNY/IDR, CNYIDR, 루피아]
+    kis_symbols: ['FX@CNY', 'FX@INR', 'FX@IDR']
+    candidates:
+      - provider: Investing.com
+        kind: vendor
+        series: CNY/IDR
+        url: https://www.investing.com/currencies/cny-idr-historical-data
+        check: 일별 종가만으로 원문 중간환율을 확정할 수 없다. 호가 기준과 시각을 확인한다.
+      - provider: Bank Indonesia
+        kind: alternative
+        series: CNY 매입·매도 환율
+        url: https://www.bi.go.id/en/statistik/informasi-kurs/transaksi-bi/transaksi-bi/default.aspx
+        check: 매입·매도 평균은 대체 정의다. 원문과의 차이와 발표 시각을 검토한다.
+      - provider: ECB
+        kind: alternative
+        series: EUR 기준환율에서 계산한 IDR/CNY 및 IDR/USD
+        url: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
+        check: TARGET 공표일의 교차환율이다. Investing.com의 일별 중간환율과 구분한다.
+  - names: [BTC/IDR, BTCIDR]
+    terms: [BTC/IDR, BTCIDR, 비트코인]
+    kis_symbols: []
+    candidates:
+      - provider: Investing.com
+        kind: vendor
+        series: BTC/IDR Indodax
+        url: https://www.investing.com/crypto/bitcoin/btc-idr-historical-data
+        check: 거래소와 날짜 경계, 종가, 거래량 단위가 원문과 일치하는지 확인한다.
+      - provider: Investing.com
+        kind: alternative
+        series: Investing.com Bitcoin IDR Index
+        url: https://www.investing.com/indices/investing.com-btc-idr-historical-data
+        check: 거래소별 종가와 별개인 지수다. 대체 시 별도 실험으로 분리한다.
+      - provider: Upbit Indonesia
+        kind: alternative
+        series: IDR-BTC UTC monthly candles
+        url: https://global-docs.upbit.com/id/reference/list-candles-months
+        check: 호가 통화는 IDR이다. UTC 월간 마지막 체결 가격과 원문의 거래소·시간대 일치 여부는 미확인이다.

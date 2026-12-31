@@ -1,0 +1,32 @@
+factors:
+- id: value
+  path: src/quantdb/alpha/factors/characteristics.py
+  symbol: characteristics
+  notes: 주당 장부가 / 종가
+  status: existing
+- id: momentum
+  path: src/quantdb/alpha/factors/characteristics.py
+  symbol: characteristics
+  notes: 종가 / L세션 전 종가 - 1
+  status: existing
+- id: size
+  path: src/quantdb/alpha/factors/characteristics.py
+  symbol: characteristics
+  notes: 종가 × 양의 주식 수. 소형주 우선
+  status: existing
+- id: price_momentum
+  factory: factor
+  requires: [close]
+  path: src/quantdb/alpha/factors/momentum.py
+  symbol: price_momentum
+  aliases: [12-1 momentum, price momentum, 가격 모멘텀]
+  notes: P[t-skip] / P[t-lookback] - 1. 거래 세션 단위
+  status: existing
+- id: eps_revision
+  factory: factor
+  requires: [holdings, eps]
+  path: src/quantdb/alpha/factors/earnings.py
+  symbol: revision
+  aliases: [EPS revision, 이익 전망 변화]
+  notes: 구성종목 비중가중 EPS의 N개월 변화율. weighted_level로 먼저 집계
+  status: existing

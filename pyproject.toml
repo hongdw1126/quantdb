@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-research"
+version = "0.1.0"
+description = "Offline reproducible quant research foundation"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "pandas>=2.2,<3", "pyarrow>=18,<24", "pydantic>=2.10,<3", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+wrds = ["wrds>=3.5,<4"]
+archive = ["quant-research[wrds]", "boto3[crt]>=1.42,<2"]
+storage = ["psycopg[binary]>=3.2,<4", "duckdb>=1.1,<2", "openpyxl>=3.1,<4"]
+papers = ["PyMuPDF>=1.24,<3"]
+excel = ["python-calamine>=0.9,<0.10"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "jsonschema>=4,<5", "quant-research[papers,excel]"]
+
+[project.scripts]
+quant-research = "quantdb.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["quantdb", "quantdb.*"]
+
+[tool.setuptools.package-data]
+"quantdb.data.storage" = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

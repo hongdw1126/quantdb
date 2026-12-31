@@ -1,0 +1,11 @@
+batch_id: synthetic-2024-03
+base_release_id: REPLACE_WITH_ACTIVE_RELEASE_ID
+data_type: financial
+mode: backfill
+collected_at: "2024-03-01T00:00:00Z"
+codes: ["000007"]
+items: [TEST_BPS]
+periods: ["2023-12-31"]
+query_conditions:
+  frequency: annual
+  statement_basis: consolidated

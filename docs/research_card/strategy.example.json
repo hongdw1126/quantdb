@@ -1,0 +1,277 @@
+{
+  "schema_version": "2.0.0",
+  "strategies": [
+    {
+      "strategy_id": "strategy1",
+      "name": "가상 전략 1",
+      "roles": ["original"],
+      "universe": {"universe_ids": ["u"], "market": null, "asset_class": "equity", "count": null},
+      "factors": [
+        {
+          "signal_id": "s1",
+          "type": "price_change",
+          "field": "price",
+          "lookback": 1,
+          "skip": 0,
+          "unit": "month",
+          "formula": "P[t] - P[t-1]"
+        }
+      ],
+      "regime": null,
+      "signal": {"method": "top_n", "count": 2},
+      "portfolio": {"type": "long_only", "weighting": "equal"},
+      "rebalancing": {"frequency": "monthly", "signal_date": null},
+      "execution": {
+        "order_time": null,
+        "execution_time": null,
+        "execution_price": null,
+        "transaction_cost_bps": null,
+        "cost_basis": null
+      },
+      "selection_basis": "가상 비교",
+      "provenance": {
+        "name": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "roles": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "universe.market": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "universe.asset_class": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "universe.count": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "factors.s1.type": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s1.lookback": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s1.skip": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s1.unit": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s1.formula": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "regime": {
+          "status": "NOT_APPLICABLE",
+          "evidence_ids": [],
+          "actor": "codex",
+          "reason": "시장 국면을 보지 않는다"
+        },
+        "signal.method": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "signal.count": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "portfolio.type": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "portfolio.weighting": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "rebalancing.frequency": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "rebalancing.signal_date": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.order_time": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.execution_time": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.execution_price": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.transaction_cost_bps": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.cost_basis": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "selection_basis": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"}
+      }
+    },
+    {
+      "strategy_id": "strategy2",
+      "name": "가상 전략 2",
+      "roles": ["alternative"],
+      "universe": {"universe_ids": ["u"], "market": null, "asset_class": "equity", "count": null},
+      "factors": [
+        {
+          "signal_id": "s2",
+          "type": "price_change",
+          "field": "price",
+          "lookback": 2,
+          "skip": 0,
+          "unit": "month",
+          "formula": "P[t] - P[t-2]"
+        }
+      ],
+      "regime": null,
+      "signal": {"method": "top_n", "count": 2},
+      "portfolio": {"type": "long_only", "weighting": "equal"},
+      "rebalancing": {"frequency": "monthly", "signal_date": null},
+      "execution": {
+        "order_time": null,
+        "execution_time": null,
+        "execution_price": null,
+        "transaction_cost_bps": null,
+        "cost_basis": null
+      },
+      "selection_basis": "가상 비교",
+      "provenance": {
+        "name": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "roles": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "universe.market": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "universe.asset_class": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "universe.count": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "factors.s2.type": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s2.lookback": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s2.skip": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s2.unit": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factors.s2.formula": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "regime": {
+          "status": "NOT_APPLICABLE",
+          "evidence_ids": [],
+          "actor": "codex",
+          "reason": "시장 국면을 보지 않는다"
+        },
+        "signal.method": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "signal.count": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "portfolio.type": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "portfolio.weighting": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "rebalancing.frequency": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "rebalancing.signal_date": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.order_time": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.execution_time": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.execution_price": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.transaction_cost_bps": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "execution.cost_basis": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "selection_basis": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"}
+      }
+    }
+  ],
+  "metadata": {
+    "paper_id": "example",
+    "document_version": "example",
+    "title": "가상 자료 strategy",
+    "authors": [],
+    "language": "ko",
+    "categories": [],
+    "published_at": null,
+    "publisher": null,
+    "url": null,
+    "evidence_ids": ["e"]
+  },
+  "research": {
+    "purpose": "계약을 검증하는 합성 예시",
+    "hypotheses": [],
+    "findings": [],
+    "evidence_ids": ["e"],
+    "trading": "APPLICABLE",
+    "preprocessing_status": "UNSPECIFIED"
+  },
+  "signals": [
+    {
+      "id": "s1",
+      "name": "변화1",
+      "factor": "momentum",
+      "input_ids": ["price"],
+      "formula_text": "P(t)-P(t-1)",
+      "expression": {"operator": "subtract", "args": ["price", {"operator": "lag", "args": ["price", 1]}]},
+      "expression_note": null,
+      "operators": ["subtract", "lag"],
+      "frequency": "monthly",
+      "signal_at": "월말",
+      "decision_at": null,
+      "effective_at": null,
+      "direction": "높을수록 우선",
+      "lookback": "1개월",
+      "provenance": {
+        "name": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factor": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "input_ids": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "formula_text": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "expression": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "expression_note": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "operators": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "frequency": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "signal_at": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "decision_at": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "effective_at": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "direction": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "lookback": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"}
+      }
+    },
+    {
+      "id": "s2",
+      "name": "변화2",
+      "factor": "momentum",
+      "input_ids": ["price"],
+      "formula_text": "P(t)-P(t-2)",
+      "expression": {"operator": "subtract", "args": ["price", {"operator": "lag", "args": ["price", 2]}]},
+      "expression_note": null,
+      "operators": ["subtract", "lag"],
+      "frequency": "monthly",
+      "signal_at": "월말",
+      "decision_at": null,
+      "effective_at": null,
+      "direction": "높을수록 우선",
+      "lookback": "2개월",
+      "provenance": {
+        "name": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "factor": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "input_ids": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "formula_text": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "expression": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "expression_note": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "operators": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "frequency": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "signal_at": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "decision_at": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "effective_at": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "direction": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "lookback": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"}
+      }
+    }
+  ],
+  "data_requirements": [
+    {
+      "id": "price",
+      "original_name": "P",
+      "description": "월 종가",
+      "provider": null,
+      "canonical_name": null,
+      "frequency": "monthly",
+      "unit": "KRW",
+      "period": "2020",
+      "available_at": null,
+      "provenance": {
+        "original_name": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "description": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "provider": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "canonical_name": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "frequency": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "unit": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "period": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "available_at": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"}
+      }
+    }
+  ],
+  "universe": [
+    {
+      "id": "u",
+      "asset_classes": ["equity"],
+      "eligible": "가상 주식",
+      "provenance": {
+        "asset_classes": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "eligible": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"}
+      }
+    }
+  ],
+  "preprocessing": [],
+  "backtest": [],
+  "evaluation": [],
+  "statistical_tests": [],
+  "robustness": [],
+  "replication_targets": [],
+  "limitations": [],
+  "unresolved_questions": [],
+  "evidence": [
+    {
+      "id": "e",
+      "source_id": "main",
+      "source_hash": "73dff70e25ad51ca765a584eef93a1cd909527e2ef4860e0b12f0a7e7ae1979a",
+      "page": 1,
+      "location": "가상 자료 표 1",
+      "block_id": 0
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "main",
+      "source_type": "main",
+      "page_count": 1,
+      "sha256": "73dff70e25ad51ca765a584eef93a1cd909527e2ef4860e0b12f0a7e7ae1979a"
+    }
+  ],
+  "run_id": "example",
+  "reviews": [
+    {
+      "source_id": "main",
+      "page": 1,
+      "text_hash": "73dff70e25ad51ca765a584eef93a1cd909527e2ef4860e0b12f0a7e7ae1979a",
+      "review_status": "REVIEWED",
+      "note": "가상 예시"
+    }
+  ]
+}

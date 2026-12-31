@@ -1,0 +1,28 @@
+signals:
+- id: weighted_rank
+  path: src/quantdb/alpha/signals/composite.py
+  symbol: combine
+  notes: 양의 비중을 갖는 유효 팩터 순위의 가중합
+  status: existing
+- id: weighted_score
+  path: src/quantdb/alpha/signals/composite.py
+  symbol: weighted_score
+  aliases: [순위 합산, factor mix]
+  notes: 임의 팩터 점수를 정한 비율로 합산. 투자금 비중과 다르다
+  status: existing
+- id: rising
+  factory: regime
+  requires: [cli]
+  path: src/quantdb/alpha/signals/regime.py
+  symbol: rising
+  aliases: [CLI regime, 경기 방향]
+  notes: 기준월(최신월 또는 체결월보다 lag_months 앞선 달)이 전월보다 높을 때만 risk_on. 보합·하락은 risk_off, 결측은 오류
+  status: existing
+- id: none
+  factory: regime
+  requires: []
+  path: src/quantdb/alpha/signals/factory.py
+  symbol: AlwaysOn
+  aliases: [경기 판단 없음]
+  notes: 항상 위험자산을 보유
+  status: existing

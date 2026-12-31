@@ -1,0 +1,39 @@
+operators:
+- id: cross_section_rank
+  path: src/quantdb/alpha/operators/ranks.py
+  symbol: preprocess
+  notes: 백분위 순위, 동점 평균. size 역순
+  status: existing
+- id: select_top
+  path: src/quantdb/alpha/selection/top.py
+  symbol: select_top
+  notes: 점수 내림차순, 동점 listing_id 오름차순
+  status: existing
+- id: rank
+  factory: normalizer
+  path: src/quantdb/alpha/operators/factory.py
+  symbol: Rank
+  aliases: [백분위 순위, percentile rank]
+  notes: 오름차순 백분위 순위. 동점 평균
+  status: existing
+- id: zscore
+  factory: normalizer
+  path: src/quantdb/alpha/operators/factory.py
+  symbol: ZScore
+  aliases: [Z-score, 표준화]
+  notes: 횡단면 평균과 표본 표준편차로 표준화
+  status: existing
+- id: top_n
+  factory: selection
+  path: src/quantdb/alpha/selection/factory.py
+  symbol: TopN
+  aliases: [상위 N개]
+  notes: 유효 종목이 부족하면 남은 자리를 fallback이 채운다
+  status: existing
+- id: top_fraction
+  factory: selection
+  path: src/quantdb/alpha/selection/factory.py
+  symbol: TopFraction
+  aliases: [상위 N%, top decile]
+  notes: 유효 종목의 상위 비율. 소수점 버림, 최소 한 종목
+  status: existing

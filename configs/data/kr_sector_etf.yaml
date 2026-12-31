@@ -1,0 +1,47 @@
+# 국내 섹터 ETF 자료 설명서. 어느 파일의 무엇이 어떤 표가 되는지 적는다.
+id: kr_sector_etf
+market: KR
+asset_class: equity_etf
+universe: ['117460', '117680', '441540', '140710', '117700', '102960', '091180', '228790', '228800', '266410',
+  '143860', '307510', '091170', '102970', '140700', '139260', '396500', '157490', '300640', '228810']
+safe_asset: {code: '153130', name: KODEX 단기채권}
+params:            # 자료 품질에 따라 정하는 부품 매개변수
+  eps_revision: {min_coverage: 0.7}
+notes: 구성종목과 EPS가 당시 공개본인지는 미검증
+
+sessions: {timezone: Asia/Seoul, open: '09:00', close: '15:30', currency: KRW}
+
+files:             # sha256이 있으면 원본이 바뀌었을 때 변환을 중단한다.
+  price:
+    path: 'research/original/etf_dual_momentum/inputs/kodex etf 컨센가격.xlsx'
+    sha256: 3bc9433afd5dc9ee0bfd6be112470738d33656e6cf4a34bf43e86cd18d35a51b
+  eps:
+    path: 'research/original/etf_dual_momentum/inputs/etfeps_20261223.xlsx'
+    sha256: d2037e19d67dfa29bcd2db32c92db9dbc9787d2ceb4da45730c83efa8efa58c7
+  holdings:
+    path: 'research/original/etf_dual_momentum/inputs/etf컨센추가데이터 (1).xlsm'
+    sha256: 62a54f3c2baf4372c875e29dad9952709555bafdf6b18d83ba48eedcc3111a9a
+  index:
+    path: 'research/original/etf_dual_momentum/inputs/etf_price.xlsm'
+    sha256: a74365e5916b9d5db5c6629bf9e201a4b5533f78c907a3bd7927c000b5eeb054
+  cli:
+    path: 'OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,,filtered,2026-12-31 11-35-07.csv'
+    sha256: ba9c4743cde6aeabdc01f857123e683e49ac68bd6df830fc59300580b0853030
+
+tables:            # 표 이름은 팩터와 경기 판단 부품이 찾는 이름이다.
+  open:            # 수정시가(현금배당포함)
+    - {file: price, reader: dataguide_series, params: {sheet: 가격, item: S410007400}}
+    - {file: price, reader: dataguide_series, params: {sheet: 채권, item: S410007400}}
+  close:           # 수정주가(현금배당포함)
+    - {file: price, reader: dataguide_series, params: {sheet: 가격, item: S410007700}}
+    - {file: price, reader: dataguide_series, params: {sheet: 채권, item: S410007700}}
+  benchmark:       # 지수 수익률(%)
+    - file: index
+      reader: dataguide_series
+      params: {sheet: Sheet2, item: I31000150F, percent: true, rename: {I.030: KOSPI TR, I.158: KOSPI200 TR}}
+  eps:             # EPS(Fwd.12M, 지배)
+    - {file: eps, reader: dataguide_series, params: {sheet: Sheet1, item: FM30041100}}
+  holdings:
+    - {file: holdings, reader: dataguide_holdings}
+  cli:             # 매월 15일 전에 모두 발표된다는 사용자 확인(2026-12-31)에 따른 가정
+    - {file: cli, reader: oecd_revisions, params: {area: G20, available_day: 15}}

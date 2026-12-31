@@ -1,0 +1,8 @@
+# 연구 폴더로 복사하고 registry/research_cards.yaml의 키와 개정을 고정한다.
+# 아래 항목은 논문 한 편의 참조 예시다.
+research_cards:
+  - card_id: papers-004-c022a238319c8ed84bdd
+    revision: v001
+    purpose: "원문 전략 명세 복제"
+    signal_ids: [regime]
+    strategy_ids: [original]

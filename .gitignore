@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+
+# 실제 데이터와 실행 결과는 올리지 않는다
+/data/**
+!/data/fixtures/
+!/data/fixtures/**
+/artifacts/
+*.xlsx
+*.xlsm
+*.pdf
+*.parquet
+*.duckdb

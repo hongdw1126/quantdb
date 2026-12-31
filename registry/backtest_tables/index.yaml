@@ -1,0 +1,6 @@
+# 백테스트에 바로 쓸 수 있는 표준 표 묶음. data prepare 명령이 갱신한다.
+# 시장, 종목과 원본 항목은 spec의 자료 설명서에 적는다.
+backtest_tables:
+- id: kr_sector_etf
+  path: data/processed/backtest/kr_sector_etf/20261223
+  spec: configs/data/kr_sector_etf.yaml

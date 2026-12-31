@@ -1,0 +1,14 @@
+# Synthetic headers and item IDs only.
+columns:
+  code: Ticker
+  item: Item
+  period: Period
+  value: Amount
+  available: Published
+  evidence: Source
+items:
+  TEST_BPS:
+    field: book_value_per_share
+    unit: KRW/share
+    statement_basis: consolidated
+code_width: 6

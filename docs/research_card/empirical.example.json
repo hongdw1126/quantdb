@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "strategies": [],
+  "metadata": {
+    "paper_id": "example",
+    "document_version": "example",
+    "title": "가상 자료 empirical",
+    "authors": [],
+    "language": "ko",
+    "categories": [],
+    "published_at": null,
+    "publisher": null,
+    "url": null,
+    "evidence_ids": ["e"]
+  },
+  "research": {
+    "purpose": "계약을 검증하는 합성 예시",
+    "hypotheses": [],
+    "findings": [],
+    "evidence_ids": ["e"],
+    "trading": "NOT_APPLICABLE",
+    "preprocessing_status": "UNSPECIFIED"
+  },
+  "signals": [],
+  "data_requirements": [
+    {
+      "id": "price",
+      "original_name": "P",
+      "description": "월 종가",
+      "provider": null,
+      "canonical_name": null,
+      "frequency": "monthly",
+      "unit": "KRW",
+      "period": "2020",
+      "available_at": null,
+      "provenance": {
+        "original_name": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "description": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "provider": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "canonical_name": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "frequency": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "unit": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "period": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "available_at": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"}
+      }
+    }
+  ],
+  "universe": [],
+  "preprocessing": [],
+  "backtest": [],
+  "evaluation": [],
+  "statistical_tests": [
+    {
+      "id": "reg",
+      "method": "OLS",
+      "sample": "2020",
+      "hypothesis": "계수 0",
+      "estimator": "OLS",
+      "standard_errors": null,
+      "lag": null,
+      "dependent": "수익률",
+      "independent": ["전월 수익률"],
+      "provenance": {
+        "method": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "sample": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "hypothesis": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "estimator": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "standard_errors": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "lag": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"},
+        "dependent": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "independent": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"}
+      }
+    }
+  ],
+  "robustness": [],
+  "replication_targets": [
+    {
+      "id": "t",
+      "statistical_test_id": "reg",
+      "metric": "계수",
+      "reported_value": -0.2,
+      "unit": "ratio",
+      "sample": "2020",
+      "return_basis": null,
+      "provenance": {
+        "statistical_test_id": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "metric": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "reported_value": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "unit": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "sample": {"status": "EXPLICIT", "evidence_ids": ["e"], "actor": "author"},
+        "return_basis": {"status": "UNSPECIFIED", "evidence_ids": [], "actor": "codex"}
+      }
+    }
+  ],
+  "limitations": [],
+  "unresolved_questions": [],
+  "evidence": [
+    {
+      "id": "e",
+      "source_id": "main",
+      "source_hash": "426e732d555fa291dbdf7a88f3c5d8ce9a9cbbb40f0b4963b49ecf9077356b72",
+      "page": 1,
+      "location": "가상 자료 표 1",
+      "block_id": 0
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "main",
+      "source_type": "main",
+      "page_count": 1,
+      "sha256": "426e732d555fa291dbdf7a88f3c5d8ce9a9cbbb40f0b4963b49ecf9077356b72"
+    }
+  ],
+  "run_id": "example",
+  "reviews": [
+    {
+      "source_id": "main",
+      "page": 1,
+      "text_hash": "426e732d555fa291dbdf7a88f3c5d8ce9a9cbbb40f0b4963b49ecf9077356b72",
+      "review_status": "REVIEWED",
+      "note": "가상 예시"
+    }
+  ]
+}

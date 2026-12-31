@@ -1,0 +1,7 @@
+strategies:
+- id: top_equal
+  path: src/quantdb/strategies/top_equal.py
+  symbol: TopEqualStrategy
+  notes: 합성 데모의 상위 N종목 동일가중
+  status: existing
+  config: configs/backtest/demo.yaml

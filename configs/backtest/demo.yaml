@@ -1,0 +1,10 @@
+dataset_release_id: synthetic-v2
+output_dir: artifacts/runs/synthetic_demo
+top_n: 2
+momentum_lookback: 2
+value_weight: 0.5
+size_weight: 0.3333333333333333
+cost_bps: 25.0
+cost_basis: per_side  # 25bp 편도는 잠정 기준이다.
+initial_nav: 100.0
+annualization: 252

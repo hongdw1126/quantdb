@@ -1,0 +1,98 @@
+# QuantDB
+
+논문에 나온 투자 전략을 정해진 형식의 Research Card로 옮기고, 미리 만들어 둔 팩터와 매매 규칙을 조합해 백테스트하는 퀀트 리서치 파이프라인이다.
+
+## 목적
+
+백테스트할 때마다 코드를 처음부터 짜는 시간과 비용을 줄이려고 만들었다. 전략은 논문마다 달라도 검증 순서는 비슷하다. QuantDB는 공통 순서를 고정해 두고 논문마다 달라지는 부분만 갈아 끼운다.
+
+설계 배경과 주요 결정은 [프로젝트 소개](docs/project_overview.md)에 정리했다.
+
+## 전체 구조
+
+```mermaid
+flowchart LR
+    P["논문·리포트"] --> C["Research Card"]
+    R["가격·재무·경기지표"] --> D["표준 데이터"]
+    C --> S["전략 구성"]
+    D --> S
+    M["모듈<br/>Factor · Normalizer · Regime<br/>Selection · Weighting"] --> S
+    S --> T["백테스트"]
+    T --> O["NAV · 거래 내역 · 실행 기록"]
+```
+
+| 단계 | 역할 | 새 논문 추가 시 |
+| --- | --- | --- |
+| Research Card | 논문의 방법론을 JSON으로 정리한다 | 카드를 새로 쓴다 |
+| 표준 데이터 | 출처가 다른 자료를 같은 모양의 표로 맞춘다 | 없는 자료만 추가한다 |
+| 모듈 | 팩터, 종목 선정, 비중 계산을 각각 독립된 코드로 둔다 | 없는 모듈만 만든다 |
+| 백테스트 | 정한 규칙대로 과거 데이터에서 매매해 본다 | 그대로 쓴다 |
+| 실행 기록 | 사용한 카드, 데이터, 설정을 결과와 함께 남긴다 | 그대로 쓴다 |
+
+## 핵심 특징
+
+### Look-ahead bias 방지
+
+전략에는 판단 시점까지 공개된 자료만 넘긴다(Point-in-Time). 나중에 수정된 경기지표도 당시 발표된 vintage로 계산한다. 미래 데이터를 바꿨을 때 과거의 시그널이 달라지지 않는지도 테스트한다.
+
+### 원문에 없는 값의 구분
+
+논문이 거래비용이나 체결 시점을 밝히지 않았으면 카드에 `null`로 적는다. 실행할 때 기본값을 썼다면 결과에 표시한다.
+
+### 데이터 임의 대체 방지
+
+논문과 맞는 데이터가 없으면 실행하지 않고 수집할 목록을 보여준다. 다른 데이터로 돌리려면 사용자가 직접 지정해야 한다.
+
+### 모듈형 전략 구성
+
+QuantLib의 객체 조합 방식을 참고해 전략의 각 요소를 따로 바꿀 수 있게 했다. 예를 들어 Equal Weight를 Inverse Volatility로 바꿀 때는 Weighting만 교체한다.
+
+```python
+inverse_vol = strategy.replace(weighting=InverseVolatility(sessions=60))
+backtest.replace(strategy=inverse_vol).nav()
+```
+
+## 폴더 구조
+
+```text
+src/quantdb/
+├── data/         수집, 표준화, PIT 조회
+├── alpha/        Factor, Normalizer, Regime, 종목 선정
+├── portfolio/    Weighting, 리밸런싱 일정
+├── strategies/   팩터·종목 선정·비중 규칙을 합쳐 하나의 전략으로 구성
+├── backtest/     체결, 거래비용, NAV 계산
+├── evaluation/   성과지표
+└── pipelines/    카드에서 결과까지의 실행 순서
+
+registry/         등록된 데이터와 모듈 목록
+configs/          실행 설정과 기본값
+research/         연구 기록 양식
+```
+
+개별 연구는 공용 코드를 가져다 쓴다. 공용 코드는 특정 연구에 의존하지 않는다.
+
+## 구현 현황
+
+| 단계 | 상태 |
+| --- | --- |
+| 논문 → Research Card | AI가 초안을 쓰고 프로그램이 형식을 검사한다 |
+| Research Card → 전략 설정 → 백테스트 | 필요한 데이터와 모듈이 있으면 명령 하나로 실행된다 |
+| 수집한 파일 → 표준 데이터 | 자료 설명서(YAML)를 쓰면 변환된다 |
+| 부족한 데이터 자동 수집 | 수집 목록까지만 나온다 |
+| 통계 검증 | 아직 연결하지 않았다 |
+
+## 실행 방법
+
+Python 3.12 이상이 필요하다. 아래 데모는 합성 데이터를 써서 외부 계정이나 DB 없이 돌아간다.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,storage]"
+.\.venv\Scripts\quant-research.exe demo --config configs/backtest/demo.yaml
+```
+
+실행이 끝나면 결과 폴더의 경로가 나온다. Research Card로 백테스트하는 명령은 `quant-research paper run <카드>`다. 카드와 실제 데이터는 저장소에 포함하지 않는다.
+
+## 관련 문서
+
+[프로젝트 소개](docs/project_overview.md) · [Research Card](docs/research_card/README.md)
