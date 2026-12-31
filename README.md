@@ -60,19 +60,59 @@ backtest.replace(strategy=inverse_vol).nav()
 
 ## 폴더 구조
 
+### 전체 구성
+
+```text
+quantdb/
+├── src/quantdb/      파이프라인 코드
+├── data/             데이터 저장소
+│   ├── raw/          출처별 수집 원본
+│   ├── processed/    변환한 데이터(backtest/에 백테스트용 표준 표 저장)
+│   └── fixtures/     테스트용 예제 데이터
+├── configs/          실행 설정
+│   ├── backtest/     백테스트 설정과 기본값
+│   └── data/         원본을 표준 표로 바꾸는 자료 설명서
+├── registry/         등록된 데이터와 모듈 목록
+├── research/         연구 기록 양식
+├── skills/           AI가 논문을 분석할 때 따르는 절차
+├── artifacts/        실행 결과와 검토 보고서
+├── tests/            단위·통합·회귀 테스트
+└── docs/             프로젝트 소개와 Research Card 문서
+```
+
+실제 데이터와 실행 결과는 로컬에만 저장한다. 저장소에는 `data/fixtures/`의 예제 데이터만 포함한다.
+
+### 파이프라인 코드
+
 ```text
 src/quantdb/
-├── data/         수집, 표준화, PIT 조회
-├── alpha/        Factor, Normalizer, Regime, 종목 선정
-├── portfolio/    Weighting, 리밸런싱 일정
-├── strategies/   팩터·종목 선정·비중 규칙을 합쳐 하나의 전략으로 구성
-├── backtest/     체결, 거래비용, NAV 계산
-├── evaluation/   성과지표
-└── pipelines/    카드에서 결과까지의 실행 순서
-
-registry/         등록된 데이터와 모듈 목록
-configs/          실행 설정과 기본값
-research/         연구 기록 양식
+├── data/                     데이터 수집과 조회
+│   ├── ingestion/            출처별 원본 수집과 읽기(DataGuide, WRDS, OECD 등)
+│   ├── preprocessing/        공개 시점과 vintage 처리
+│   ├── storage/              PostgreSQL·Parquet 저장과 버전 관리
+│   ├── catalog/              보유 데이터 목록과 전략 요구 조건 대조
+│   ├── universe/             시점별 상장 종목 조회
+│   ├── security_master/      종목 코드 변경 이력 관리
+│   └── api/                  백테스트에 쓸 데이터 조회
+├── alpha/                    투자 판단
+│   ├── factors/              모멘텀, 이익 전망 변화율 등 팩터 계산
+│   ├── operators/            팩터를 비교 가능한 점수로 변환
+│   ├── signals/              팩터 점수 결합과 Regime 판단
+│   └── selection/            점수에 따른 종목 선정
+├── portfolio/                포트폴리오 구성
+│   ├── weighting/            Equal Weight, Inverse Volatility, 시가총액 비중
+│   └── rebalancing/          리밸런싱 일정
+├── strategies/               팩터·종목 선정·비중 규칙을 합쳐 하나의 전략으로 구성
+├── backtest/                 과거 데이터 매매 시뮬레이션
+│   ├── execution/            체결 시점과 가격
+│   ├── costs/                거래비용
+│   └── vectorized/           일별 수익률과 비중 변화 계산
+├── evaluation/performance/   성과지표
+├── experiments/              실행 결과 저장과 입력·코드 버전 기록
+├── pipelines/                단계별 실행 순서
+│   └── paper_to_strategy/    논문 → Research Card → 전략 설정
+├── core/                     공통 타입과 설정 검증
+└── cli/                      명령줄 실행
 ```
 
 개별 연구는 공용 코드를 가져다 쓴다. 공용 코드는 특정 연구에 의존하지 않는다.
